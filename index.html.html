@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahir's Trading Card Packs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .pack-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            width: 250px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .pack-card h3 {
+            color: #007BFF;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #order-section {
+            margin-top: 40px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            max-width: 400px;
+            width: 100%;
+        }
+        input, textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mahir's Mystery Trading Cards</h1>
+    <p>Select your mystery packs below! Contents are a surprise.</p>
+
+    <div class="container">
+        <div class="pack-card">
+            <h3>Pokémon Mystery Pack</h3>
+            <p>Contains rare Pokémon cards with hidden stats!</p>
+            <p><strong>$10.00</strong></p>
+            <button onclick="addToCart('Pokémon Mystery Pack')">Add to Cart</button>
+        </div>
+
+        <div class="pack-card">
+            <h3>FIFA 2026 Pack</h3>
+            <p>Contains top football players and stats.</p>
+            <p><strong>$8.00</strong></p>
+            <button onclick="addToCart('FIFA 2026 Pack')">Add to Cart</button>
+        </div>
+
+        <div class="pack-card">
+            <h3>Food Edition Pack</h3>
+            <p>Features cards with Power and Taste stats!</p>
+            <p><strong>$5.00</strong></p>
+            <button onclick="addToCart('Food Edition Pack')">Add to Cart</button>
+        </div>
+    </div>
+
+    <div id="order-section">
+        <h2>Your Order Request</h2>
+        <p id="cart-display">Cart is empty</p>
+        <input type="text" id="customer-name" placeholder="Your Name">
+        <br>
+        <button onclick="sendOrder()">Send Email Request</button>
+    </div>
+
+    <script>
+        let selectedItem = "";
+
+        function addToCart(itemName) {
+            selectedItem = itemName;
+            document.getElementById("cart-display").innerText = "Selected: " + itemName;
+        }
+
+        function sendOrder() {
+            let name = document.getElementById("customer-name").value;
+            if (!selectedItem) {
+                alert("Please select a pack first!");
+                return;
+            }
+            if (!name) {
+                alert("Please enter your name!");
+                return;
+            }
+            let subject = encodeURIComponent("Card Order Request from " + name);
+            let body = encodeURIComponent("Hello Mahir,\n\nI would like to order the following pack:\n- " + selectedItem + "\n\nPlease let me know how to proceed with payment and shipping.\n\nThanks,\n" + name);
+            
+            window.location.href = "mailto:mahirsahni@gmail.com?subject=" + subject + "&body=" + body;
+        }
+    </script>
+
+</body>
+</html>
